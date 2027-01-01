@@ -35,7 +35,7 @@ jobs:
       - name: Install ESLint
         run: |
           npm install eslint@9.34.0
-          npm install @microsoft/eslint-formatter-sarif@3.1.0
+          npm install ./node_modules/eslint-sarif-next/dist/index.js@3.1.0
           npm install eslint-plugin-github@6.0.0
 
       - name: Run ESLint
@@ -43,7 +43,7 @@ jobs:
           npx eslint . \
           --config eslint.config.js \
           --ext .js,.jsx,.ts,.tsx \
-          --format @microsoft/eslint-formatter-sarif \
+          --format ./node_modules/eslint-sarif-next/dist/index.js \
           --output-file eslint-results.sarif
         continue-on-error: true
 
